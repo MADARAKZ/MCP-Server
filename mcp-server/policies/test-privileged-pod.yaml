@@ -1,0 +1,14 @@
+# Test pod that violates the privileged policy
+# This should be DENIED when tested against policies
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-privileged-pod
+  namespace: default
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      securityContext:
+        privileged: true  # This violates the policy!
